@@ -1,0 +1,353 @@
+/* Navbar custom overrides */
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  padding: 0 20px;
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+
+
+.navbar .btn-danger {
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.navbar .btn-danger:hover {
+  transform: scale(1.05);
+  background-color: #ff6b81;
+}
+
+
+/* Default nav-link style */
+.navbar-nav .nav-link {
+  color: #000;
+  position: relative;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* Hover effect */
+.navbar-nav .nav-link:hover {
+  color: #000;
+}
+
+/* Persistent underline for current page */
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link[aria-current="page"] {
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link.active::after,
+.navbar-nav .nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background-color: #000; /* underline color */
+}
+
+/* Underline for clicked/focused menu item */
+.navbar-nav .nav-link {
+  display: inline-block; /* allow spans inside to be positioned */
+  position: relative;
+}
+
+.navbar-nav .nav-link span {
+  position: relative;
+  display: inline-block;
+  margin-right: 4px; /* space between words */
+}
+
+.navbar-nav .nav-link span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background-color: #000;
+  transition: width 0.3s ease;
+  transform-origin: left;
+}
+
+.navbar-nav .nav-link span:hover::after,
+.navbar-nav .nav-link span:focus::after {
+  width: 100%;
+}
+
+
+/* Home posts images */
+.all-posts-container {
+  column-count: 3; /* 3 images per row */
+  column-gap: 10px;
+  padding: 20px;
+  margin:  50px;
+}
+
+.all-posts-container img {
+  width: 100%; /* full width of column */
+  margin-bottom: 10px;
+  display: block;
+  
+  object-fit: cover;
+}
+
+
+.all-posts-container {
+  column-count: 3; /* 3 columns on large screens */
+  
+ 
+}
+
+@media (max-width: 900px) {
+  .all-posts-container {
+    column-count: 2; /* 2 columns on medium screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .all-posts-container {
+    column-count: 1; /* 1 column on small screens */
+  }
+}
+
+.post-image {
+  width: 100%;
+  display: block;
+  margin-bottom: 0; /* no gap between images */
+  object-fit: cover;
+  height: auto; /* random heights from inline style will still apply */
+}
+
+
+
+/* PostForm custom styling */
+.postform-container {
+  max-width: 600px;
+  margin: 50px auto;
+}
+
+.postform {
+  border: 1px solid #ddd;
+}
+
+.postform .form-label {
+  color: #333;
+}
+
+.postform .btn-primary {
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.postform .btn-primary:hover {
+  background-color: #0b5ed7;
+  transform: scale(1.02);
+}
+
+
+/* ------ Posts ------ */
+/* Container */
+.posts-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Grid layout */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+/* Card */
+.post-card {
+  padding: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  flex: 1 1 calc(33.33% - 20px); /* Desktop: 3 per row */
+  box-sizing: border-box;
+}
+
+
+
+/* Responsive */
+@media (max-width: 992px) {
+  .post-card {
+    flex: 1 1 calc(50% - 20px); /* Tablet: 2 per row */
+  }
+}
+
+@media (max-width: 600px) {
+  .post-card {
+    flex: 1 1 100%; /* Mobile: 1 per row */
+  }
+}
+
+/* Post image */
+.post-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* Post content */
+.post-title {
+  margin: 10px 0 10px 0;
+  color:  #666;
+}
+
+.post-content {
+  margin: 0 0 10px 0;
+  color: #000;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-date{
+  margin-top:   30px;
+}
+.post-meta {
+  font-size: 1em;
+  color: #000;
+  font-weight:  400;
+}
+
+/* Buttons */
+.delete-btn {
+  padding: 5px 10px;
+  background-color: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.create-btn {
+  display: inline-block;
+  margin: 15px 0;
+  margin-left:  20px ;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+
+
+
+/* ---------- Single Post ---------- */
+.single-post-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Back Button */
+.back-btn {
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Post Card */
+.single-post-card {
+  max-width: 1300px;
+  margin: 0 auto; /* keeps content centered on large screens */
+
+}
+
+/* Post Image */
+.single-post-img {
+  max-height: 600px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Post Content */
+.single-post-content {
+  color: #555;
+  line-height: 1.5;
+}
+
+.single-post-meta {
+  font-size: 0.9em;
+  color: #777;
+}
+
+/* 3-dot button */
+.dropdown-toggle {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+/* Danger item (delete) */
+.dropdown-item.text-danger {
+  color: #e74c3c;
+}
+
+.dropdown-menu-left {
+  right: auto !important;
+  left: 0 !important;
+}
+
+
+/* ---------- Comments ---------- */
+.comments-title {
+  margin-top: 30px;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px;
+  background-color: #fafafa;
+  position: relative;
+}
+
+.comment-meta {
+  color: #777;
+  font-size: 0.85em;
+}
+
+/* Delete button */
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 8px;
+  background-color: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+
